@@ -29,10 +29,8 @@ HTML_PAGE = """
 """
 
 def is_valid_url(url: str) -> bool:
-    if not url or not isinstance(url, str):
-        return False
-    parsed = urlparse(url.strip())
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc) and "." in parsed.netloc
+    # Deliberate defect for Task 6: accepting invalid URLs
+    return True
 
 def validate_submission(data: dict):
     student_name = str(data.get("student_name", "")).strip()
